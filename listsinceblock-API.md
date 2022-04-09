@@ -2,8 +2,6 @@
 
 # 🐕 Requests
 
-## RPC (blockhash, confirmations)
-
 * Command-line:
 
 ```console
