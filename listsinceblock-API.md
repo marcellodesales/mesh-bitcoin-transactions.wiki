@@ -1,6 +1,6 @@
 > **Ref**: https://developer.bitcoin.org/reference/rpc/listsinceblock.html
 
-# Requests
+# 🐕 Requests
 
 ## RPC (blockhash, confirmations)
 
@@ -24,7 +24,7 @@ curl --user myusername -H 'content-type: text/plain;' http://127.0.0.1:8332/ --d
       ]}'
 ```
 
-# Payload response
+# 🧇 Payload response
 
 ```json
 {                                          (json object)
@@ -76,7 +76,9 @@ curl --user myusername -H 'content-type: text/plain;' http://127.0.0.1:8332/ --d
 }
 ```
 
-# Example of a transaction from the data
+# 🔢 Transaction Example
+
+* This is from the file 1
 
 ```json
     {
