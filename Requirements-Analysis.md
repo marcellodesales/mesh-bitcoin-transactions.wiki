@@ -112,7 +112,7 @@ Largest valid deposit: x.xxxxxxxx
 >   * filter: https://stackoverflow.com/questions/26701538/how-to-filter-an-array-of-objects-based-on-values-in-an-inner-array-with-jq/26701851#26701851
 >   * Arrays: https://github.com/stedolan/jq/issues/124#issuecomment-757977583
 
-## Sorted Received Data
+## Sorted Received Transactions
 
 > `[.transactions | map(select(.category == "receive")) | map(select(.confirmations >= 6)) | sort_by(.time) | .[] | {txid: .txid, amount: .amount, address: .address}]`
 
