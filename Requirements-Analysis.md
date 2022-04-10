@@ -170,7 +170,7 @@ Looking at the data, I have merged both datasets and produced an output with jq 
 
 > **NOTE**: This is for all wallets and must be further reduced by known wallet addresses
 
-```
+```yaml
 Deposited for 2N1SP7r92ZZJvYKG2oNtzPwYnzw62up7mTo: count=16 sum=77.48000000000002
 Deposited for mfcMTrQkpvxnVpTn29PLMU6wfcuHkngtLJ: count=1 sum=78.38942615
 Deposited for mgA5rCr9xqmJW9x9KP11jkgAJfDzvZKuQA: count=1 sum=11.12906751
@@ -249,7 +249,7 @@ Smallest valid deposit: 1e-07
 
 ### 🔊 Logs
 
-```console
+```yaml
 Largest valid deposit: 99.61064066
 ```
 
@@ -291,6 +291,6 @@ def to_decimal:
 
 ### 🔊 Logs
 
-```console
+```yaml
 Smallest valid deposit: .0000001
 ```
