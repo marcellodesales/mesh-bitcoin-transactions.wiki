@@ -106,8 +106,6 @@ Largest valid deposit: x.xxxxxxxx
 * User's Wallet: field `address`
 * Total: field `amount`
 
-> **NOTE**: fee is only included in the `send` category
-
 ## 🎞️ Should we sort the transactions by time?
 
 * Noticed that block on `lastblock` is in the middle of the transactions
@@ -121,6 +119,7 @@ Largest valid deposit: x.xxxxxxxx
 * We are NOT counting how much a user spent
 
 > * **NOTE**: According to the requirements, we should only print the values received
+> * **NOTE**: For instance, how much in fees, which is only included in those transactions whose `category = send`
 
 # 💯 Verifying Data
 
