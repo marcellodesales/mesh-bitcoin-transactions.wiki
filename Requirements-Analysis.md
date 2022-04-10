@@ -224,7 +224,7 @@ Deposited for n38WL8p2fa3BpJDnMUXQfvdizPTWuwbPg9: count=1 sum=65.03828679
 
 ### 🔊 Logs
 
-```
+```yaml
 Smallest valid deposit: 1e-07
 ```
 
