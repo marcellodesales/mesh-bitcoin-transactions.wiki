@@ -141,6 +141,13 @@ Largest valid deposit: x.xxxxxxxx
 | All `valid` `received` transactions `by address` | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, txs: map({txid: .txid, amount: .amount})})` | https://jqplay.org/s/Vwuqs7ZZCL | x |
 | All `valid` `received` aggregated amounts `by address` | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, total: map(.amount) \| add, max: map(.amount) \| max, min: map(.amount) \| min})` | https://jqplay.org/s/weXDSQzPAo | x |
 
+Looking at the data, I have merged both datasets and produced an output with jq to produce the desired views of the required output:
+
+| View | Query | Data |
+| --- | --- | --- |
+| List of aggregated deposits by unidentified wallets | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, txs: map(.txid) \| length, total: map(.amount) \| add, max: map(.amount) \| max, min: map(.amount) \| min}) \| .[] \| "Deposited for " + .address  + ": count=" + (.txs \| tostring) + " sum=" + (.total \| tostring)` | https://jqplay.org/s/YcoyByiguI |
+
+
 ## Data Conversion
 
 * Some amount is in scientific notation (for storage purpose?), so make sure to convert before computing (if not done automatically)
