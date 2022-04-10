@@ -138,8 +138,8 @@ Largest valid deposit: x.xxxxxxxx
 
 
 * `transactions1.json`: 
-  * All Transaction Types: https://jqplay.org/s/DPkOq22gPR
-  * All Transactions by Block: https://jqplay.org/s/lkiCvrJDbu
+  * All Transactions: https://jqplay.org/s/DPkOq22gPR
+  * All Transactions by Block: https://jqplay.org/s/SSXdPS1QYO
   * Received Transactions: https://jqplay.org/s/bJ-LfihNye
 * `transactions2.json`: https://jqplay.org/s/JIBFnMyM1c
 
