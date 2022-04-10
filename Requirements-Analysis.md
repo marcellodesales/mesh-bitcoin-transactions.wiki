@@ -67,10 +67,17 @@ Smallest valid deposit: x.xxxxxxxx
 Largest valid deposit: x.xxxxxxxx
 ```
 
+# ⛓️ Blockchain 
+
+![image](https://user-images.githubusercontent.com/131457/162597458-6256c312-4abb-4788-8586-edce9a1727d1.png)
+
 # ❓From Each Transaction 
 
 > **Results**: https://developer.bitcoin.org/reference/rpc/listsinceblock.html#result
 > **Transactions**: https://www.bitcoin.com/get-started/how-to-send-bitcoin/
+
+![image](https://user-images.githubusercontent.com/131457/162597471-ca753326-529a-4a19-b977-16c9da7bd1de.png)
+
 
 ## 💰 how to identify transactions identity by the wallet's address?
 
@@ -114,10 +121,10 @@ Largest valid deposit: x.xxxxxxxx
 
 ## Sorted Received Transactions
 
-> `[.transactions | map(select(.category == "receive")) | map(select(.confirmations >= 6)) | sort_by(.time) | .[] | {txid: .txid, amount: .amount, address: .address}]`
+> `[.transactions | map(select(.category == "receive")) | map(select(.confirmations >= 6)) | map(select(.amount > 0)) | sort_by(.time) | .[] | {txid: .txid, address: .address, amount: .amount}]`
 
-* `transactions1.json`: https://jqplay.org/s/amdF2th9KE
-* `transactions2.json`: https://jqplay.org/s/ZHcpl7_ujh
+* `transactions1.json`: https://jqplay.org/s/bJ-LfihNye
+* `transactions2.json`: https://jqplay.org/s/JIBFnMyM1c
 
 ## Data Conversion
 
