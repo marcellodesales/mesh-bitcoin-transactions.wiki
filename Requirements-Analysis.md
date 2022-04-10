@@ -298,18 +298,18 @@ Smallest valid deposit: .0000001
 
 * It was suggested the following: backend service and database for storage
 
-## Backend Service
+## 💻 Backend Service
 
 * Node.js or any other
 
-## Data Storage
+## 🔋 Data Storage
 
 * To store all deposits in a database of your choice
 
-## Process Management
+## 🗃️ Process Management
 
 * Docker Container
 
-## Orchestrator 
+## 🐳 Orchestrator 
 
 * Docker-Compose
