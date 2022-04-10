@@ -135,12 +135,14 @@ Largest valid deposit: x.xxxxxxxx
 | All valid transactions | `[.transactions \| map(select(.confirmations >= 6)) \| sort_by(.time) \| .[] \| .]` |
 | All projected `valid` `received` transactions | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| {txid: .txid, address: .address, amount: .amount}]` |
 | All transactions by Block | `.transactions \| group_by(.blockhash) \| map({ blockhash: .[0].blockhash, count: map(.txid) \| length, txs: map({txid: .txid, time: .time, category: .category, amount: .amount, conf: .confirmations, address: .address})})` |
+| All `valid` `received` transactions `by address` | `[.transactions | map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, txs: map({txid: .txid, amount: .amount})})` |
 
 
 * `transactions1.json`: 
   * All Transactions: https://jqplay.org/s/DPkOq22gPR
   * All Transactions by Block: https://jqplay.org/s/SSXdPS1QYO
   * Received Transactions: https://jqplay.org/s/bJ-LfihNye
+  * All `valid` `received` transactions `by address`: https://jqplay.org/s/Vwuqs7ZZCL
 * `transactions2.json`: https://jqplay.org/s/JIBFnMyM1c
 
 > 
