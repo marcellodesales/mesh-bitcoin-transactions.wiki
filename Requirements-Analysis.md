@@ -141,14 +141,156 @@ Largest valid deposit: x.xxxxxxxx
 | All `valid` `received` transactions `by address` | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, txs: map({txid: .txid, amount: .amount})})` | https://jqplay.org/s/Vwuqs7ZZCL | x |
 | All `valid` `received` aggregated amounts `by address` | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, total: map(.amount) \| add, max: map(.amount) \| max, min: map(.amount) \| min})` | https://jqplay.org/s/weXDSQzPAo | x |
 
-Looking at the data, I have merged both datasets and produced an output with jq to produce the desired views of the required output:
+Looking at the data, I have merged both datasets and produced an output with jq to produce the desired views of the required output
 
-| View | Query | Data |
-| --- | --- | --- |
-| List of aggregated deposits by unidentified wallets | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, txs: map(.txid) \| length, total: map(.amount) \| add, max: map(.amount) \| max, min: map(.amount) \| min}) \| .[] \| "Deposited for " + .address  + ": count=" + (.txs \| tostring) + " sum=" + (.total \| tostring)` | https://jqplay.org/s/YcoyByiguI |
+## List of aggregated deposits by unidentified wallets
 
+> https://jqplay.org/s/YcoyByiguI
+
+```jq
+[
+  .transactions 
+  | map(select(.category == "receive")) 
+  | map(select(.confirmations >= 6)) 
+  | map(select(.amount > 0)) 
+  | sort_by(.time) 
+  | .[]
+] 
+| group_by(.address) 
+| map({ address: .[0].address, txs: map(.txid) 
+| length, total: map(.amount) 
+| add, max: map(.amount) 
+| max, min: map(.amount) 
+| min}) 
+| .[] 
+| "Deposited for " + .address  + ": count=" + (.txs | tostring) + " sum=" + (.total | tostring)
+```
+
+### 🔊 Logs
+
+> **NOTE**: This is for all wallets and must be further reduced by known wallet addresses
+
+```
+Deposited for 2N1SP7r92ZZJvYKG2oNtzPwYnzw62up7mTo: count=16 sum=77.48000000000002
+Deposited for mfcMTrQkpvxnVpTn29PLMU6wfcuHkngtLJ: count=1 sum=78.38942615
+Deposited for mgA5rCr9xqmJW9x9KP11jkgAJfDzvZKuQA: count=1 sum=11.12906751
+Deposited for mhpvDzCBTEZsbTcgYVicZJzdUetVZqHvyL: count=1 sum=23.52364281
+Deposited for mi6uzSUpUXEufYkaE81M2YQ6iwj9FXCaoC: count=1 sum=93.91710954
+Deposited for miTHhiX3iFhVnAEecLjybxvV5g8mKYTtnM: count=21 sum=1210.60058269
+Deposited for mjWKAnQnPt6EmnE8E1ykz5C7nkAeDnC5U9: count=1 sum=42.73364674
+Deposited for mjr6f8iYNWcWp7ThSS45hJvxCi62SXWGmL: count=1 sum=21.94627784
+Deposited for mmFFG4jqAtw9MoCC88hw5FNfreQWuEHADp: count=18 sum=97
+Deposited for mprRLA288azbaJaA7u3e8YmJT31q9EsjuB: count=1 sum=40.67704927
+Deposited for mr18XPyx9xtB5m9mm3mK4ZXH9wbh9fxPhv: count=1 sum=46.57757195
+Deposited for mrJsuFpg9VYhTnabpoWohtfLhDt9xAYhGt: count=1 sum=48.76294572
+Deposited for ms6a8G3J5XcYiGJbyPHd9AAQ2FFVRRWDZt: count=1 sum=68.3270907
+Deposited for msLPs18kdkPXPhTyTzmf6P5jEZo11EuZXv: count=1 sum=63.48231627
+Deposited for msXuM1526uFqNnDBxh7P39dUYvdhZpvyrG: count=1 sum=15.26977473
+Deposited for msZyCtZeeJejC9GYTP93trKfMqicssCPM3: count=2 sum=43.16711162
+Deposited for muDwtNDAAn8348s9pey4CqTeTZR8pUsR9v: count=1 sum=98.04437945
+Deposited for muRSs9C2DrAsy28k6C1nAnCNTwYPXpjsn1: count=1 sum=36.23267296
+Deposited for mutrAf4usv3HKNdpLwVD4ow2oLArL6Rez8: count=27 sum=131.93252999999999
+Deposited for muxu2q6v7uzsxiRLReX5XkFqCCfzke2KHK: count=1 sum=92.61634743
+Deposited for mvMjHEUNsn1vVi4Evz8CGJ8AUJCfLZN4Q8: count=1 sum=75.01003828
+Deposited for mvcyJMiAcSXKAEsQxbW9TYZ369rsMG6rVV: count=16 sum=827.6408870999999
+Deposited for mvd6qFeVkqH6MNAS2Y2cLifbdaX5XUkbZJ: count=35 sum=183
+Deposited for mwN3Y5D5a1QsgDJGLv5ybUMHFFcvDuz3zg: count=1 sum=17.33773303
+Deposited for myAre6hq8uSDAzhmNit1fjkTeajebBzrKZ: count=1 sum=36.9759613
+Deposited for myuPFnmpChJurtvdKCVVK5S4ZU9JcgSmoj: count=1 sum=28.62734149
+Deposited for mzVyNg9tw4cjL3QnBhRVpRwRgxBDQTsaiV: count=1 sum=93.21009929
+Deposited for mzzg8fvHXydKs8j9D2a8t7KpSXpGgAnk4n: count=30 sum=143.95000000000005
+Deposited for n2pzbd51D3x3yXM1z8T9UvHoygMXoDX3T4: count=1 sum=32.47504722
+Deposited for n38WL8p2fa3BpJDnMUXQfvdizPTWuwbPg9: count=1 sum=65.03828679
+```
+
+## Smallest valid deposit
+
+> https://jqplay.org/s/Ra65tyMzhy
+
+```jq
+[
+  .transactions 
+  | map(select(.category == "receive")) 
+  | map(select(.confirmations >= 6)) 
+  | map(select(.amount > 0)) 
+  | .[]
+] 
+| group_by(.address) 
+| map({ min: map(.amount) | min})
+| ([ .[].min ] | min) as $m 
+| map(select(.min== $m)) 
+| "Smallest valid deposit: " + (.[0].min | tostring)
+```
+
+### 🔊 Logs
+
+```
+Smallest valid deposit: 1e-07
+```
+
+## Largest valid deposit
+
+> https://jqplay.org/s/p3XRGfxv32
+
+```jq
+[
+  .transactions 
+  | map(select(.category == "receive")) 
+  | map(select(.confirmations >= 6)) 
+  | map(select(.amount > 0)) 
+  | .[]
+] 
+| group_by(.address) 
+| map({ max: map(.amount) | max}) 
+| ([ .[].max ] | max) as $m 
+| map(select(.max== $m)) 
+| "Largest valid deposit: " + (.[0].max | tostring)
+```
+
+### 🔊 Logs
+
+```console
+Largest valid deposit: 99.61064066
+```
 
 ## Data Conversion
 
-* Some amount is in scientific notation (for storage purpose?), so make sure to convert before computing (if not done automatically)
+> * Some amount is in scientific notation (for storage purpose?), so make sure to convert before computing (if not done automatically)
   * `1.1e-07`: [1.1 x 10^-7](https://calculator.name/scientific-notation-to-decimal/1e-7)
+
+> https://jqplay.org/s/4VMFQ2hYpg
+
+```jq
+def to_decimal:
+  def rpad(n): if (n > length) then . + ((n - length) * "0") else . end;
+  def lpad(n): if (n > length) then ((n - length) * "0") + . else . end;
+
+  tostring
+  | . as $s
+  | capture( "(?<sgn>[+-]?)(?<left>[0-9]*)(?<p>\\.?)(?<right>[0-9]*)(?<e>[Ee]?)(?<exp>[+-]?[0-9]+)" )
+  | if .e == "" then (if .sgn == "+" then $s[1:] else $s end)
+    else (.left|length) as $len
+    | (.exp|tonumber) as $exp
+    | (if .sgn == "-" then "-" else "" end ) as $sgn
+    | if $exp < 0 then "." + (.left | lpad(1 - $exp - $len)) + .right
+      else (.left | rpad($exp - $len)) + "." + .right
+      end
+      | $sgn + .
+    end ;
+
+[.transactions 
+  | map(select(.category == "receive")) 
+  | map(select(.confirmations >= 6)) 
+  | map(select(.amount > 0))
+  | .[] | 
+.]
+| group_by(.address) 
+| map({ address: .[0].address, txs: map(.txid) | length, total: map(.amount) | add, max: map(.amount) | max, min: map(.amount) | min}) 
+| ([ .[].min ] | min) as $m | map(select(.min== $m)) | "Smallest valid deposit: " + (.[0].min | to_decimal)
+```
+
+### 🔊 Logs
+
+```console
+Smallest valid deposit: .0000001
+```
