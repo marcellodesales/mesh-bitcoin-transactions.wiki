@@ -294,3 +294,15 @@ def to_decimal:
 ```yaml
 Smallest valid deposit: .0000001
 ```
+
+# 🎯 Non-Functional Requirements
+
+* It was suggested the following: backend service and database for storage
+
+## Backend Service
+
+* Node.js or any other
+
+## Data Storage
+
+* To store all deposits in a database of your choice
