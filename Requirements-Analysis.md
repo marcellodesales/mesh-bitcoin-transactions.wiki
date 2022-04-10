@@ -134,7 +134,7 @@ Largest valid deposit: x.xxxxxxxx
 | -- | -- |
 | All valid transactions | `[.transactions \| map(select(.confirmations >= 6)) \| sort_by(.time) \| .[] \| .]` |
 | All projected `valid` `received` transactions | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| {txid: .txid, address: .address, amount: .amount}]` |
-| All transactions by Block | `.transactions \| group_by(.blockhash) \|  map({ blockhash: .[0].blockhash, count: map(.txid) \| length, txs: map({txid: .txid, time: .time, op: .category, amount: .amount, conf: .confirmations, wallet: .address})})` |
+| All transactions by Block | `.transactions \| group_by(.blockhash) \| map({ blockhash: .[0].blockhash, count: map(.txid) \| length, txs: map({txid: .txid, time: .time, category: .category, amount: .amount, conf: .confirmations, address: .address})})` |
 
 
 * `transactions1.json`: 
