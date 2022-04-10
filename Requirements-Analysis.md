@@ -115,6 +115,13 @@ Largest valid deposit: x.xxxxxxxx
   * Would it give indications if the values are correct?
   * Should we trust the data in the files? Were they manipulated before?
 
+## 👎 What we should NOT consider?
+
+* We are NOT counting the current user's wallet amount
+* We are NOT counting how much a user spent
+
+> * **NOTE**: According to the requirements, we should only print the values received
+
 # 💯 Verifying Data
 
 > Using JQ to analyze the data, some functions used:
