@@ -71,10 +71,13 @@ Largest valid deposit: x.xxxxxxxx
 
 ![image](https://user-images.githubusercontent.com/131457/162597458-6256c312-4abb-4788-8586-edce9a1727d1.png)
 
+> * Raw Data: https://learnmeabitcoin.com/technical/blkdat
+> `Blocks are not downloaded in order as seen in the json output`
+
 # ❓From Each Transaction 
 
-> **Results**: https://developer.bitcoin.org/reference/rpc/listsinceblock.html#result
-> **Transactions**: https://www.bitcoin.com/get-started/how-to-send-bitcoin/
+> * **Data Format**: https://developer.bitcoin.org/reference/rpc/listsinceblock.html#result
+> * **Transactions**: https://www.bitcoin.com/get-started/how-to-send-bitcoin/
 
 ![image](https://user-images.githubusercontent.com/131457/162597471-ca753326-529a-4a19-b977-16c9da7bd1de.png)
 
