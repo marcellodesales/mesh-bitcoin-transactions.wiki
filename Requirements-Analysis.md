@@ -1,0 +1,115 @@
+# 🎯 Functional Requirement
+
+> The data we work with in this scenario comes from bitcoind’s rpc call listsinceblock. 
+> A frequently used approach to detect incoming deposits is to periodically call listsinceblock and process the returned data. 
+>   * From the calls to [listsinceblock](https://developer.bitcoin.org/reference/rpc/listsinceblock.html)
+
+> `Your task is to write code that processes those files and detects all valid incoming deposits`
+
+1. Process input files from the bitcoin daemon
+2. Detect all valid incoming `deposits`
+
+* `These instructions do not specify every single detail you should take into consideration.`
+* `Keep in mind that your code will determine how much money each customer will get.`
+
+> **GOAL**: Process transactions and filter them for valid deposits.
+> **Note**: A deposit is considered valid when it has at least 6 confirmations.
+
+## 👥 Known Customers
+
+> Known customer addresses are:
+
+| Customer Name | Wallet Address |
+| --- | --- |
+| Wesley Crusher | mvd6qFeVkqH6MNAS2Y2cLifbdaX5XUkbZJ |
+| Leonard McCoy | mmFFG4jqAtw9MoCC88hw5FNfreQWuEHADp |
+| Jonathan Archer |  mzzg8fvHXydKs8j9D2a8t7KpSXpGgAnk4n |
+| Jadzia Dax | 2N1SP7r92ZZJvYKG2oNtzPwYnzw62up7mTo |
+| Montgomery Scott | mutrAf4usv3HKNdpLwVD4ow2oLArL6Rez8 | 
+| James T. Kirk |  miTHhiX3iFhVnAEecLjybxvV5g8mKYTtnM |
+| Spock | mvcyJMiAcSXKAEsQxbW9TYZ369rsMG6rVV| 
+
+## 🎣 Input
+
+1. Read all transactions from `transactions-1.json` and `transactions-2.json`
+2. Store all deposits in a database of your choice.
+
+## 🔊 Existing Users Transactions
+
+> **MUST** contain the `count of valid deposits` and `their sum` for the respective customer.
+
+* 📝 That is, present on the list of known wallets
+
+```
+Deposited for Wesley Crusher: count=n sum=x.xxxxxxxx
+Deposited for Leonard McCoy: count=n sum=x.xxxxxxxx
+Deposited for Jonathan Archer: count=n sum=x.xxxxxxxx
+Deposited for Jadzia Dax: count=n sum=x.xxxxxxxx
+Deposited for Montgomery Scott: count=n sum=x.xxxxxxxx
+Deposited for James T. Kirk: count=n sum=x.xxxxxxxx
+Deposited for Spock: count=n sum=x.xxxxxxxx
+```
+
+## 🔊 Unknown Users Transactions
+
+> **MUST** be the `count and the sum of the valid deposits` to `addresses that are not associated with a known customer`.
+
+* 📝 That is, not present on the list of known wallets
+
+```
+Deposited without reference: count=n sum=x.xxxxxxxx
+```
+
+## 🔍 Filtered Values
+
+```
+Smallest valid deposit: x.xxxxxxxx
+Largest valid deposit: x.xxxxxxxx
+```
+
+# ❓From Each Transaction 
+
+## 💰 how to identify transactions identity by the wallet's address?
+
+* Transaction field `address` and the wallet address on the known user's table
+* When not in the list, it will be collected as `unknown` 
+
+## 💡 How are valid transactions identified?
+
+* Transaction field `confirmations >= 6`
+
+## 🏁 What's the amount of a deposit among transactions?
+
+* Transaction field `category=receive`
+* Transaction field `amount > 0`
+  * Since the user must be receiving some value
+
+## 🕵🏻‍♂️ What values are needed from the transactions?
+
+> * After the transaction has been deemed valid as per above
+> * Values only required to answer the requirements
+
+* PID: We have the field `txid`
+* User's Wallet: field `address`
+* Total: field `amount`
+
+## 🎞️ Should we sort the transactions by time?
+
+* Noticed that block on `lastblock` is in the middle of the transactions
+* Should we analyze the transactions in a sorted manner?
+  * Would it give indications if the values are correct?
+  * Should we trust the data in the files? Were they manipulated before?
+
+# 💯 Verifying Data
+
+> Using JQ to analyze the data, some functions used:
+>   * sort: https://stackoverflow.com/questions/70492898/using-jq-how-to-sort-array-of-object/70493529#70493529
+>   * filter: https://stackoverflow.com/questions/26701538/how-to-filter-an-array-of-objects-based-on-values-in-an-inner-array-with-jq/26701851#26701851
+>   * 
+
+## Sorted Received Data
+
+> `.transactions | map(select(.category == "receive")) | sort_by(.timereceived)`
+
+* `transactions1.json`: https://jqplay.org/s/dYcUgKrQGh
+* `transactions2.json`: https://jqplay.org/s/nYfUnJvZDY
