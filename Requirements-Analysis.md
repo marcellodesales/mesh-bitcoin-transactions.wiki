@@ -130,10 +130,18 @@ Largest valid deposit: x.xxxxxxxx
 
 ## Sorted Received Transactions
 
-> `[.transactions | map(select(.category == "receive")) | map(select(.confirmations >= 6)) | map(select(.amount > 0)) | sort_by(.time) | .[] | {txid: .txid, address: .address, amount: .amount}]`
+| Description | Query |
+| -- | -- |
+| All valid transactions | `[.transactions \| map(select(.confirmations >= 6)) \| sort_by(.time) \| .[] \| .]` |
+| All projected `valid` `received` transactions | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| {txid: .txid, address: .address, amount: .amount}]` |
 
-* `transactions1.json`: https://jqplay.org/s/bJ-LfihNye
+
+* `transactions1.json`: 
+  * All Transaction Types: https://jqplay.org/s/DPkOq22gPR
+  * Received Transactions: https://jqplay.org/s/bJ-LfihNye
 * `transactions2.json`: https://jqplay.org/s/JIBFnMyM1c
+
+> 
 
 ## Data Conversion
 
