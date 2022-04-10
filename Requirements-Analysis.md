@@ -306,3 +306,11 @@ Smallest valid deposit: .0000001
 ## Data Storage
 
 * To store all deposits in a database of your choice
+
+## Process Management
+
+* Docker Container
+
+## Orchestrator 
+
+* Docker-Compose
