@@ -69,7 +69,8 @@ Largest valid deposit: x.xxxxxxxx
 
 # ❓From Each Transaction 
 
-> **DOCS**: https://www.bitcoin.com/get-started/how-to-send-bitcoin/
+> **Results**: https://developer.bitcoin.org/reference/rpc/listsinceblock.html#result
+> **Transactions**: https://www.bitcoin.com/get-started/how-to-send-bitcoin/
 
 ## 💰 how to identify transactions identity by the wallet's address?
 
@@ -94,7 +95,8 @@ Largest valid deposit: x.xxxxxxxx
 * PID: We have the field `txid`
 * User's Wallet: field `address`
 * Total: field `amount`
-* Fee: field `fee`
+
+> **NOTE**: fee is only included in the `send` category
 
 ## 🎞️ Should we sort the transactions by time?
 
@@ -114,10 +116,10 @@ Largest valid deposit: x.xxxxxxxx
 
 > `[.transactions | map(select(.category == "receive")) | map(select(.confirmations >= 6)) | sort_by(.time) | .[] | {txid: .txid, amount: .amount, address: .address}]`
 
-* `transactions1.json`: https://jqplay.org/s/dYcUgKrQGh
-* `transactions2.json`: https://jqplay.org/s/nYfUnJvZDY
+* `transactions1.json`: https://jqplay.org/s/amdF2th9KE
+* `transactions2.json`: https://jqplay.org/s/ZHcpl7_ujh
 
 ## Data Conversion
 
-* Some data is in scientific notation (for storage purpose?)
+* Some amount is in scientific notation (for storage purpose?), so make sure to convert before computing (if not done automatically)
   * `1.1e-07`: [1.1 x 10^-7](https://calculator.name/scientific-notation-to-decimal/1e-7)
