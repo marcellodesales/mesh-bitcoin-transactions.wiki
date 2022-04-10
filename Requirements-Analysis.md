@@ -69,6 +69,8 @@ Largest valid deposit: x.xxxxxxxx
 
 # ❓From Each Transaction 
 
+> **DOCS**: https://www.bitcoin.com/get-started/how-to-send-bitcoin/
+
 ## 💰 how to identify transactions identity by the wallet's address?
 
 * Transaction field `address` and the wallet address on the known user's table
@@ -92,6 +94,7 @@ Largest valid deposit: x.xxxxxxxx
 * PID: We have the field `txid`
 * User's Wallet: field `address`
 * Total: field `amount`
+* Fee: field `fee`
 
 ## 🎞️ Should we sort the transactions by time?
 
@@ -105,11 +108,16 @@ Largest valid deposit: x.xxxxxxxx
 > Using JQ to analyze the data, some functions used:
 >   * sort: https://stackoverflow.com/questions/70492898/using-jq-how-to-sort-array-of-object/70493529#70493529
 >   * filter: https://stackoverflow.com/questions/26701538/how-to-filter-an-array-of-objects-based-on-values-in-an-inner-array-with-jq/26701851#26701851
->   * 
+>   * Arrays: https://github.com/stedolan/jq/issues/124#issuecomment-757977583
 
 ## Sorted Received Data
 
-> `.transactions | map(select(.category == "receive")) | sort_by(.timereceived)`
+> `[.transactions | map(select(.category == "receive")) | map(select(.confirmations >= 6)) | sort_by(.time) | .[] | {txid: .txid, amount: .amount, address: .address}]`
 
 * `transactions1.json`: https://jqplay.org/s/dYcUgKrQGh
 * `transactions2.json`: https://jqplay.org/s/nYfUnJvZDY
+
+## Data Conversion
+
+* Some data is in scientific notation (for storage purpose?)
+  * `1.1e-07`: [1.1 x 10^-7](https://calculator.name/scientific-notation-to-decimal/1e-7)
