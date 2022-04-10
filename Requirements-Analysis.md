@@ -129,21 +129,20 @@ Largest valid deposit: x.xxxxxxxx
 >   * Arrays: https://github.com/stedolan/jq/issues/124#issuecomment-757977583
 >   * Aggregates: https://stackoverflow.com/questions/48321235/sql-style-group-by-aggregate-functions-in-jq-count-sum-and-etc/61394090#61394090
 
-## Sorted Received Transactions
+## 🧮 Sorted Received Transactions
 
 > Queries to help understand the problem better
 
 | Description | Query | transactions1.json | transactions2.json |
 | -- | -- | -- | ---|
 | All valid transactions | `[.transactions \| map(select(.confirmations >= 6)) \| sort_by(.time) \| .[] \| .]` | https://jqplay.org/s/DPkOq22gPR | https://jqplay.org/s/JIBFnMyM1c |
-| All projected `valid` `received` transactions | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| {txid: .txid, address: .address, amount: .amount}]` | https://jqplay.org/s/SSXdPS1QYO | x |
-| All transactions by Block | `.transactions \| group_by(.blockhash) \| map({ blockhash: .[0].blockhash, count: map(.txid) \| length, txs: map({txid: .txid, time: .time, category: .category, amount: .amount, conf: .confirmations, address: .address})})` | https://jqplay.org/s/bJ-LfihNye | x |
+| All transactions Grouped by Blockhash | `.transactions \| group_by(.blockhash) \| map({ blockhash: .[0].blockhash, count: map(.txid) \| length, txs: map({txid: .txid, time: .time, category: .category, amount: .amount, conf: .confirmations, address: .address})})` | https://jqplay.org/s/bJ-LfihNye | x |
 | All `valid` `received` transactions `by address` | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, txs: map({txid: .txid, amount: .amount})})` | https://jqplay.org/s/Vwuqs7ZZCL | x |
 | All `valid` `received` aggregated amounts `by address` | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, total: map(.amount) \| add, max: map(.amount) \| max, min: map(.amount) \| min})` | https://jqplay.org/s/weXDSQzPAo | x |
 
 Looking at the data, I have merged both datasets and produced an output with jq to produce the desired views of the required output
 
-## List of aggregated deposits by unidentified wallets
+## 🧮 List of aggregated deposits by unidentified wallets
 
 > https://jqplay.org/s/YcoyByiguI
 
@@ -203,7 +202,7 @@ Deposited for n2pzbd51D3x3yXM1z8T9UvHoygMXoDX3T4: count=1 sum=32.47504722
 Deposited for n38WL8p2fa3BpJDnMUXQfvdizPTWuwbPg9: count=1 sum=65.03828679
 ```
 
-## Smallest valid deposit
+## 🧮 Smallest valid deposit
 
 > https://jqplay.org/s/Ra65tyMzhy
 
@@ -228,7 +227,7 @@ Deposited for n38WL8p2fa3BpJDnMUXQfvdizPTWuwbPg9: count=1 sum=65.03828679
 Smallest valid deposit: 1e-07
 ```
 
-## Largest valid deposit
+## 🧮 Largest valid deposit
 
 > https://jqplay.org/s/p3XRGfxv32
 
@@ -253,7 +252,7 @@ Smallest valid deposit: 1e-07
 Largest valid deposit: 99.61064066
 ```
 
-## Data Conversion
+## 🧮 Scientific Numeric Data Conversion
 
 > * Some amount is in scientific notation (for storage purpose?), so make sure to convert before computing (if not done automatically)
   * `1.1e-07`: [1.1 x 10^-7](https://calculator.name/scientific-notation-to-decimal/1e-7)
