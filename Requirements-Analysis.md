@@ -131,6 +131,8 @@ Largest valid deposit: x.xxxxxxxx
 
 ## Sorted Received Transactions
 
+> Queries to help understand the problem better
+
 | Description | Query | transactions1.json | transactions2.json |
 | -- | -- | -- | ---|
 | All valid transactions | `[.transactions \| map(select(.confirmations >= 6)) \| sort_by(.time) \| .[] \| .]` | https://jqplay.org/s/DPkOq22gPR | https://jqplay.org/s/JIBFnMyM1c |
@@ -138,17 +140,6 @@ Largest valid deposit: x.xxxxxxxx
 | All transactions by Block | `.transactions \| group_by(.blockhash) \| map({ blockhash: .[0].blockhash, count: map(.txid) \| length, txs: map({txid: .txid, time: .time, category: .category, amount: .amount, conf: .confirmations, address: .address})})` | https://jqplay.org/s/bJ-LfihNye | x |
 | All `valid` `received` transactions `by address` | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, txs: map({txid: .txid, amount: .amount})})` | https://jqplay.org/s/Vwuqs7ZZCL | x |
 | All `valid` `received` aggregated amounts `by address` | `[.transactions \| map(select(.category == "receive")) \| map(select(.confirmations >= 6)) \| map(select(.amount > 0)) \| sort_by(.time) \| .[] \| .] \| group_by(.address) \| map({ address: .[0].address, count: map(.txid) \| length, total: map(.amount) \| add, max: map(.amount) \| max, min: map(.amount) \| min})` | https://jqplay.org/s/weXDSQzPAo | x |
-
-
-* `transactions1.json`: 
-  * All Transactions: https://jqplay.org/s/DPkOq22gPR
-  * All Transactions by Block: https://jqplay.org/s/SSXdPS1QYO
-  * Received Transactions: https://jqplay.org/s/bJ-LfihNye
-  * All `valid` `received` transactions `by address`: 
-  * All `valid` `received` aggregated amounts `by address`: https://jqplay.org/s/weXDSQzPAo
-* `transactions2.json`: https://jqplay.org/s/JIBFnMyM1c
-
-> 
 
 ## Data Conversion
 
