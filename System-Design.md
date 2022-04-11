@@ -50,7 +50,7 @@ Based on the Functional and Non-functional [[Requirements-Analysis]], I'd like t
 
 # 🔋 Postgres Database
 
-> Stores the data for processing https://dbdiagram.io/d/6253faaf2514c9790309f3e1
+> Normalized Relational Model for users and wallets data https://dbdiagram.io/d/6253faaf2514c9790309f3e1
 
 ![Screen Shot 2022-04-11 at 4 53 18 AM](https://user-images.githubusercontent.com/131457/162734088-35171dba-e8c2-4227-b211-69bb271ff814.png)
 
