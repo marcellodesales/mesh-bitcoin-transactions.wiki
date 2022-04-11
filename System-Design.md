@@ -6,6 +6,7 @@ Based on the Functional and Non-functional [[Requirements-Analysis]], I'd like t
   
 * For each new file added to the data transactions dir, a `NewFileEvent` is published along with type (user, transactions)
 * `!/data/users`: The list of known users provided
+  * Implements [Usecase](https://github.com/marcellodesales/kraken-the-btc-transactions/wiki/Functional-Requirements#the-system-should-be-able-to-manage-users-so-that-users-can-be-identified)
 * `!/data/transactions`: The list of transactions to be processed
 
 # 🔄 DataFileLoader
