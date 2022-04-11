@@ -21,7 +21,7 @@ Based on the Functional and Non-functional [[Requirements-Analysis]], I'd like t
 > Exposes APIs to update the database using CRUD operators.
 
 * `/users`: manages the users and their associated wallets
-* `/users/xy/wallets`: manages the given `xy` wallets 
+* `/users/X/wallets`: manages the given `X` wallets 
 * It's the only way to directly interface with the Database (Postgres)
   * Other than Kafka connector for CDC
 
@@ -67,27 +67,27 @@ Based on the Functional and Non-functional [[Requirements-Analysis]], I'd like t
 
 ```
 ┌─────────┐                 ┌──────────┐                  ┌───────────┐
-│ Data    │   NewFileEvent  │          ├──────────────────►├┼┼┼┼┼┼┼┼┼┼│
-│ Files   ├─────────────────►  Kafka   │   LoadFileEvent  │┼┼┼┼┼┼┼┼┼┼┼│
+│ 🔭Data  │  NewFileEvent   │          ├──────────────────►├┼┼┼┼┼┼┼┼┼┼│
+│ Files   ├─────────────────► 📆 Kafka │   LoadFileEvent  │┼┼┼┼┼┼┼┼┼┼┼│
 │Watcher  │                 │   live   │              ┌───┴────────┼┼┼│
-│      (1)│   ┌──────────┐  │  Events  ├──────────────►   Data     │┼┼│
+│      (1)│   ┌──────────┐  │  Events  ├──────────────►  🔄 Data   │┼┼│
 └─────────┴───►  Volume  │  └─┬──────▲─┘ LoadFileEvent│   File     │┼┼│
               └──────────┘    │      │                │  Loader    │┼┼│
  !/data/transactions          │      │                │      [1,x] ├─┼┘
  !/data/users                 │      │ CDC            └───────────┬┘ │
                               │  ┌───┼──────────────┐             │  │
   ┌───────────┐ Aggregate     │  ├──────────────────┤             │  │
-  │┼┼┼┼┼┼┼┼┼┼┼│Transactions   │  │    Database      │             │  │
+  │┼┼┼┼┼┼┼┼┼┼┼│Transactions   │  │  🔋 Database     │             │  │
 ┌─┴────────┼┼┼│ Event (wallet)│  │    (Postgres)    │             │  │
-│ Wallet   │┼┤◄───────────────┘  │                  │             │  │
+│ 💰Wallet │┼┤◄───────────────┘  │                  │             │  │
 │ Transact │┼┼│                  └──▲───▲───────────┘             │  │
 │Aggregator│┼┼│                     │   │                         │  │
 │          │┼┤◄───┐                 │   │  CRUD                   │  │
 │     [1,x]├──┘   │Aggregate        │   │                         │  │
 └───┬────┬─┘      │WalletTransacs   │ ┌─┼─────────┐               │  │
-    │    │        │                 │ │┼┼┼┼┼┼┼┼┼┼┼│               │  │
-    │    └────────┘              ┌──┴─┴─────┼┼┼┼┼┼│               │  │
-    │                            │  API     │┼┼┼┼┼│               │  │
+    │    └────────┘                 │ │┼┼┼┼┼┼┼┼┼┼┼│               │  │
+    │                            ┌──┴─┴─────┼┼┼┼┼┼│               │  │
+    │                            │ 👽 API   │┼┼┼┼┼│               │  │
     │GET /wallets/X/transactions │  Gateway │┼┼┼┼┤◄───────────────┘  │
     └────────────────────────────►          ├─────┘   POST /users    │
     POST /wallets/X/aggregates   │          │ POST /users/X/wallets  │
@@ -95,7 +95,7 @@ Based on the Functional and Non-functional [[Requirements-Analysis]], I'd like t
                                  └─▲────────┘
                                    │
 ┌─────────────────┐                │ GET /wallets/reports?type=tp*
-│  CLI Reporter   │                │ tp*=known | unknown | max  | min
+│ 📊 CLI Reporter │                │ tp*=known | unknown | max  | min
 │ *(entrypoint)(1)├────────────────┘
 └─────────────────┘
 ```
