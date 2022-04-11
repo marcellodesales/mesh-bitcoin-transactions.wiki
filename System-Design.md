@@ -77,6 +77,13 @@ Based on the Functional and Non-functional [[Requirements-Analysis]], I'd like t
 * Records of the withdraw or deposit transactions for wallets for given category (`send`, `receive`)
   * Category defaults to `receive` as we are initially supporting `deposits`, but it's open to process withdraws
 
+## 🗂️ Table Transaction_aggregate
+
+* Records the current aggregates by wallets, processed by async events
+  * Initially designed to be updated by CDC
+  * Should we consider stored procedures?
+  * Used for the CLI reporting
+
 # 🎤 CLI Reporter
 
 > Produces the required view of the state as log statements
