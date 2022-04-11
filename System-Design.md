@@ -1,0 +1,114 @@
+Based on the Functional and Non-functional [[Requirements-Analysis]], I'd like to propose the following design of runtime components that are deployed in a containerized way, as described in our [[techstack]]
+
+# 🔭 DataFilesWatcher
+
+> Watches a given volume for data files (transactions, users) to be processed
+  
+* For each new file added to the data transactions dir, a `NewFileEvent` is published along with type (user, transactions)
+* `!/data/users`: The list of known users provided
+* `!/data/transactions`: The list of transactions to be processed
+
+# 🔄 DataFileLoader
+
+> Loads and Processes a given transaction `filepath` in the volume
+
+* It's async and subscribes to the message topics of `NewFileEvent` that has a type
+* For `user data files`, it create users and the associated wallets through the API Gateway 
+* For `transactions data files`, it creates transactions through the API Gateway
+
+# 👽 APIGateway
+
+> Exposes APIs to update the database using CRUD operators.
+
+* `/users`: manages the users and their associated wallets
+* `/users/xy/wallets`: manages the given `xy` wallets 
+* It's the only way to directly interface with the Database (Postgres)
+  * Other than Kafka connector for CDC
+
+# 💰 WalletTransactionsAggregator
+
+> Processes a given wallet's transactions into aggregated [values of total amount deposited, min, max values](https://github.com/marcellodesales/kraken-the-btc-transactions/wiki/Requirements-Analysis#-logs)
+
+* Subscribed to `AggregateTransactionsEvent` CDC by Kafka + PostgreSQL
+* Updates the current known state by a wallet
+  * Delete all current values of aggregates
+  * Updates all the current values
+
+# 📊 CLI Reporter
+
+* Implements the [outputs required](https://github.com/marcellodesales/kraken-the-btc-transactions/wiki/Requirements-Analysis#-existing-users-transactions)
+  * Show the list of aggregated counts known users' wallets
+  * Show the aggregated count of unknown users' wallets
+  * Show the aggregated min/max values
+
+# 📆 Kafka Live Events
+
+> Pub/sub stream service to store system events and trigger CDC database events
+
+* Publishes events based on the data files to be processed
+* Publishes Change Data Capture (CDC) from updates to Wallets in Postgres
+
+# 🔋 Postgres Database
+
+> Stores the data for processing
+
+* Table for users
+* Table for wallets
+* Table for transactions
+
+<iframe width="560" height="315" src='https://dbdiagram.io/embed/6253faaf2514c9790309f3e1'> </iframe>
+
+# 🎤 CLI Reporter
+
+> Produces the required view of the state as log statements
+
+* It fetches the current cached aggregate reports from `/wallets/reports`
+  * Query parameter `type=` provides the output for each type of required output
+
+```
+┌─────────┐                 ┌──────────┐                  ┌───────────┐
+│ Data    │   NewFileEvent  │          ├──────────────────►├┼┼┼┼┼┼┼┼┼┼│
+│ Files   ├─────────────────►  Kafka   │   LoadFileEvent  │┼┼┼┼┼┼┼┼┼┼┼│
+│Watcher  │                 │   live   │              ┌───┴────────┼┼┼│
+│      (1)│   ┌──────────┐  │  Events  ├──────────────►   Data     │┼┼│
+└─────────┴───►  Volume  │  └─┬──────▲─┘ LoadFileEvent│   File     │┼┼│
+              └──────────┘    │      │                │  Loader    │┼┼│
+ !/data/transactions          │      │                │      [1,x] ├─┼┘
+ !/data/users                 │      │ CDC            └───────────┬┘ │
+                              │  ┌───┼──────────────┐             │  │
+  ┌───────────┐ Aggregate     │  ├──────────────────┤             │  │
+  │┼┼┼┼┼┼┼┼┼┼┼│Transactions   │  │    Database      │             │  │
+┌─┴────────┼┼┼│ Event (wallet)│  │    (Postgres)    │             │  │
+│ Wallet   │┼┤◄───────────────┘  │                  │             │  │
+│ Transact │┼┼│                  └──▲───▲───────────┘             │  │
+│Aggregator│┼┼│                     │   │                         │  │
+│          │┼┤◄───┐                 │   │  CRUD                   │  │
+│     [1,x]├──┘   │Aggregate        │   │                         │  │
+└───┬────┬─┘      │WalletTransacs   │ ┌─┼─────────┐               │  │
+    │    │        │                 │ │┼┼┼┼┼┼┼┼┼┼┼│               │  │
+    │    └────────┘              ┌──┴─┴─────┼┼┼┼┼┼│               │  │
+    │                            │  API     │┼┼┼┼┼│               │  │
+    │GET /wallets/X/transactions │  Gateway │┼┼┼┼┤◄───────────────┘  │
+    └────────────────────────────►          ├─────┘   POST /users    │
+    POST /wallets/X/aggregates   │          │ POST /users/X/wallets  │
+  DELETE /wallets/X/aggregates   │     [1,x]◄────────────────────────┘
+                                 └─▲────────┘
+                                   │
+┌─────────────────┐                │ GET /wallets/reports?type=tp*
+│  CLI Reporter   │                │ tp*=known | unknown | max  | min
+│ *(entrypoint)(1)├────────────────┘
+└─────────────────┘
+```
+
+## Bootstrap
+
+* Watches a `given volume directory path` where to locate transactions data.
+  * Filtered by `.json` extension
+  * Directory `users` for new users
+  * Directory `transactions` for new transactions
+* Triggers events as described above to process the inputs
+
+## Entrypoint Logs
+
+* It should start and show current reports after loading
+* It should show the reports after processing all the current files under the input
