@@ -50,13 +50,32 @@ Based on the Functional and Non-functional [[Requirements-Analysis]], I'd like t
 
 # 🔋 Postgres Database
 
-> Stores the data for processing
+> Stores the data for processing https://dbdiagram.io/d/6253faaf2514c9790309f3e1
 
-* Table for users
-* Table for wallets
-* Table for transactions
+![Screen Shot 2022-04-11 at 4 53 18 AM](https://user-images.githubusercontent.com/131457/162734088-35171dba-e8c2-4227-b211-69bb271ff814.png)
 
-<iframe width="560" height="315" src='https://dbdiagram.io/embed/6253faaf2514c9790309f3e1'> </iframe>
+* `user_origin` ENUM: identifies if the user was added by file or api
+* `transaction_category` ENUM: identifies transactions as `send` or `receive` 
+
+![Screen Shot 2022-04-11 at 4 22 12 AM](https://user-images.githubusercontent.com/131457/162729751-41547d15-4785-48a0-93d2-fcef90c0df01.png)
+![Screen Shot 2022-04-11 at 4 54 13 AM](https://user-images.githubusercontent.com/131457/162734189-21661df1-507f-483a-b446-f85078401e21.png)
+
+## 🗂️ Table Users
+
+* Records of users, when created, origin (`file`, `ws`)
+
+## 🗂️ Table Wallets
+
+* Records of wallet address and when created
+
+## 🗂️ Table Wallets_X_Users (m-n)
+
+* Records of the user's wallets
+
+## 🗂️ Table Wallet_Transactions
+
+* Records of the withdraw or deposit transactions for wallets for given category (`send`, `receive`)
+  * Category defaults to `receive` as we are initially supporting `deposits`, but it's open to process withdraws
 
 # 🎤 CLI Reporter
 
