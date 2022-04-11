@@ -1,46 +1,17 @@
 > From [[Requirements-Analysis]], we need the following set of functional and non-functional requirements:
 
-# `The system` should be able to `manage users` so that `users can be identified` 
+# [#1](https://github.com/marcellodesales/kraken-the-btc-transactions/issues/1): `The system` should be able to `manage users` so that `users can be identified` 
 
-* Add user with `First Name` and `Last Name`.
+# [#2](https://github.com/marcellodesales/kraken-the-btc-transactions/issues/2): `The system` should be able to `manage user wallets` so that `wallets may be associated to users`
 
-> * **First Name**: `Wesley`
-> * **Last Name**: `Crusher`
+# [#3](https://github.com/marcellodesales/kraken-the-btc-transactions/issues/3): `The system` should be able to `manage wallet transactions` so that `transactions can be stored for processing`
 
-# `The system` should be able to `manage user wallets` so that `wallets may be associated to users`
+# [#4](https://github.com/marcellodesales/kraken-the-btc-transactions/issues/4): `The system` should be able to `load transactions from listsinceblock data files` so that they can be processed
 
-* Add a wallet address to an existing user
+# [#5](https://github.com/marcellodesales/kraken-the-btc-transactions/issues/5): `The system` should be able to `load transactions from listsinceblock from bitcoind and save transaction files by blockhash` so that we generate more transactions
 
-> * **Wesley Crusher**: `mvd6qFeVkqH6MNAS2Y2cLifbdaX5XUkbZJ`
+# [#6](https://github.com/marcellodesales/kraken-the-btc-transactions/issues/6): `The Admin user` should be able to `view the current aggregate list of the counted total deposits by the User` in the System
 
-# `The system` should be able to `manage wallet transactions` so that `transactions can be stored for processing`
+# [#7](https://github.com/marcellodesales/kraken-the-btc-transactions/issues/7): `The Admin user` should be able to `view the current aggregate list of the counted total deposits without reference` in the System
 
-* Unique transactions can be added
-* Unique transactions can be removed
-...
-
-# `The system` should be able to `load transactions from listsinceblock data files` so that they can be processed
-
-> * **DEPENDS** on the wallet management requirement above.
-> * Since the data comes from the files, there's no need to implement with bitcoind 
-
-# `The system` should be able to `load transactions from listsinceblock from bitcoind and save transaction files by blockhash` so that we generate more transactions
-
-> * **DEPENDS** on the wallet management requirement above.
-> * **BONUS** if implemented from a running bitcoind process
-
-* Save the `since block [blockhash]` described at [[api-listsinceblock]]
-  * That is, since would would call the function to load more transactions, we should be able to know the transactions-window limit.
-
-# `The Admin user` should be able to `view the current aggregate list of the counted total deposits by the User` in the System
-
-* [Deposited for Wesley Crusher: count=35 sum=183](https://github.com/marcellodesales/kraken-the-btc-transactions/wiki/Requirements-Analysis#-existing-users-transactions)
-
-# `The Admin user` should be able to `view the current aggregate list of the counted total deposits without reference` in the System
-
-* [Deposited without reference: count=n sum=x.xxxxxxxx](https://github.com/marcellodesales/kraken-the-btc-transactions/wiki/Requirements-Analysis#-unknown-users-transactions)
-
-# `The Admin user` should be able to `view the smallest and largest deposits known` in the System
-
-* [Smallest valid deposit: x.xxxxxxxx](https://github.com/marcellodesales/kraken-the-btc-transactions/wiki/Requirements-Analysis#-filtered-values)
-* [Largest valid deposit: x.xxxxxxxx](https://github.com/marcellodesales/kraken-the-btc-transactions/wiki/Requirements-Analysis#-filtered-values)
+# [#8](https://github.com/marcellodesales/kraken-the-btc-transactions/issues/7): The Admin user` should be able to `view the smallest and largest deposits known` in the System
