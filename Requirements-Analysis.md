@@ -60,7 +60,7 @@ Deposited for Spock: count=n sum=x.xxxxxxxx
 Deposited without reference: count=n sum=x.xxxxxxxx
 ```
 
-## 🔍 Filtered Values
+## 🔊 Aggregate Min/Max Transaction Values
 
 ```
 Smallest valid deposit: x.xxxxxxxx
